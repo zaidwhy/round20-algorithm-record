@@ -1,0 +1,34 @@
+# OpenEvolve config for the NO-COST loop validation.
+# Points the proposer at the local mock server (mock_llm_server.py). Every other
+# part of OpenEvolve (prompt sampling, evaluation, island selection, archive) is real.
+max_iterations: 80
+checkpoint_interval: 40
+random_seed: 42
+diff_based_evolution: false        # every iteration is a full rewrite (easy to mock)
+enforce_evolve_blocks: false
+max_code_length: 20000
+
+llm:
+  primary_model: "mock-model"
+  primary_model_weight: 1.0
+  api_base: "http://127.0.0.1:8099/v1"
+  api_key: "mock-key-not-used"
+  temperature: 0.7
+  max_tokens: 4000
+  timeout: 30
+  retries: 1
+  retry_delay: 1
+
+prompt:
+  system_message: "You improve a sorting network for n=8. Remove unnecessary comparators while keeping it a valid sorter. Fewer comparators is better; the record is 19."
+
+database:
+  population_size: 30
+  archive_size: 15
+  num_islands: 2
+  elite_selection_ratio: 0.3
+  exploitation_ratio: 0.7
+
+evaluator:
+  timeout: 30
+  parallel_evaluations: 2

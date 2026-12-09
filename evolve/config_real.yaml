@@ -1,0 +1,40 @@
+# OpenEvolve config for a REAL attempt (needs a funded API key).
+# Default below uses Google's OpenAI-compatible endpoint with Gemini 2.5 Flash-Lite
+# (cheap) as the workhorse and Flash as the occasional stronger proposer - the same
+# pairing OpenEvolve's own examples ship with. Swap api_base/model for any
+# OpenAI-compatible provider (OpenAI, DeepSeek, Cerebras, OpenRouter, a local model).
+#
+# Set the key first:  export OPENAI_API_KEY=...   (or GEMINI/provider key)
+max_iterations: 400
+checkpoint_interval: 50
+random_seed: 42
+diff_based_evolution: true          # real LLMs do better with targeted diffs
+full_rewrite_probability: 0.2
+enforce_evolve_blocks: false
+max_code_length: 20000
+
+llm:
+  primary_model: "gemini-2.5-flash-lite"
+  primary_model_weight: 0.8
+  secondary_model: "gemini-2.5-flash"
+  secondary_model_weight: 0.2
+  api_base: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  # api_key: read from OPENAI_API_KEY env by default
+  temperature: 0.8
+  max_tokens: 8000
+  timeout: 120
+  retries: 3
+
+prompt:
+  system_message: "You are an expert in sorting networks. Given a correct sorting network for n=8, propose a network that sorts all inputs with strictly fewer comparators. A comparator (i, j) with i<j compares wires i and j and swaps so a[i]<=a[j]. The proven optimum is 19 comparators. Output the full program with the NETWORK list changed. Correctness is verified over all 256 binary inputs; invalid networks score zero."
+
+database:
+  population_size: 60
+  archive_size: 25
+  num_islands: 4
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+
+evaluator:
+  timeout: 60
+  parallel_evaluations: 4
