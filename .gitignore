@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 openevolve_output/
 *.log
+vendor/
